@@ -1,0 +1,48 @@
+{
+  "inbounds": [
+    {
+      "tag": "tun-in",
+      "protocol": "dokodemo-door",
+      "settings": {
+        "network": "tcp,udp",
+        "followRedirect": true
+      },
+      "streamSettings": {},
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls"]
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "144.31.237.175",
+            "port": 443,
+            "users": [
+              {
+                "id": "13b2cd53-ea4a-4bfb-8247-4de19ee5808b",
+                "flow": "xtls-rprx-vision",
+                "encryption": "none",
+                "realitySettings": {
+                  "dest": "144.31.237.175:443",
+                  "xver": 0,
+                  "publicKey": "lMVHHNLGM3GHzipJBoxnKqP3ILqyLnTpOssIJr8dEGE",
+                  "shortIds": ["1043b79e0decee"],
+                  "serverNames": ["dl.google.com"]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality"
+      }
+    }
+  ]
+}
